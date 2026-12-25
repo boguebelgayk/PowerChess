@@ -3,6 +3,7 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f1ea;--tx:#1d1d1b;--mu:#6b675d;--ac:#3b6fd4;--cd:#fff;--bd:#d8d2c4;--ol:#1d1d1b;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1a18;--tx:#efeadf;--mu:#a29c8e;--ac:#7ea6ff;--cd:#26241f;--bd:#3a372f;--ol:#3a372f;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#1b1a18;--tx:#efeadf;--mu:#a29c8e;--ac:#7ea6ff;--cd:#26241f;--bd:#3a372f;--ol:#3a372f;color-scheme:dark}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif}
 main{max-width:600px;margin:0 auto;padding:14px}
 h1{font-size:1.4rem;margin:.2em 0}
@@ -59,6 +60,13 @@ body.home h1{display:none}body.home main{max-width:none;padding:8px}body.home{ov
 .hi{cursor:pointer;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:.85rem}
 .hi b{display:block}.hi.w b{color:#3fa66a}.hi.l b{color:#d05a5a}
 @media(max-width:1350px){.in{--c1:minmax(0,1fr);grid-template-columns:var(--c1) var(--c3)}.in>.col{grid-column:1;grid-row:1}#hs{grid-column:2;grid-row:1}#pl{grid-column:1/-1;grid-row:2;border-left:0;padding-left:0;border-top:1px solid var(--bd);padding-top:12px}}
+body.ing main{max-width:1100px}
+#gm{display:grid;grid-template-columns:minmax(0,640px) minmax(220px,320px);gap:20px;align-items:start;justify-content:center}
+#gm.m4{grid-template-columns:minmax(0,640px) auto}
+#lv{position:sticky;top:8px}
+#lvl{max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);min-height:120px;overflow:auto;font:13px/1.55 ui-monospace,Consolas,monospace}
+#lvl div{padding:1px 6px;overflow-wrap:anywhere}#lvl .cur{background:rgba(255,213,74,.22);border-radius:4px}
+@media(max-width:900px),(orientation:portrait){#gm,#gm.m4{grid-template-columns:minmax(0,1fr)}#lv{position:static}#lvl{max-height:260px}}
 @media(max-width:900px),(orientation:portrait){.in{grid-template-columns:1fr;gap:16px}.in>.col,#hs,#pl{grid-column:auto;grid-row:auto}#hs{border-left:0;padding-left:0;border-top:1px solid var(--bd);padding-top:12px}}
 .pnl{position:absolute;left:var(--ix);right:var(--ix);top:36px;max-height:calc(100% - 64px);overflow:auto;background:var(--bg);border:2px solid var(--ol);border-radius:14px;padding:10px;z-index:5}
 #nt .row{border:1px solid var(--ac);border-radius:10px;padding:6px 10px}
@@ -105,9 +113,10 @@ body.home h1{display:none}body.home main{max-width:none;padding:8px}body.home{ov
 <section id="g" hidden>
 <div class="st" id="st"></div><div class="mu" id="ms"></div><div class="mu" id="rm"></div>
 <div id="of" class="row" hidden><span id="oft"></span><button id="ofa">Aceitar</button><button id="ofr">Recusar</button></div>
-<div id="ck"></div><div id="bd"></div>
+<div id="gm"><div id="gl"><div id="ck"></div><div id="bd"></div>
 <div id="pn"></div>
-<div class="row"><button id="rsg">🏳 Desistir</button><button id="dw">🤝 Propor empate</button><button id="rs">Reiniciar</button><button id="mn">Menu</button></div>
+<div class="row"><button id="rsg">🏳 Desistir</button><button id="dw">🤝 Propor empate</button><button id="rs">Reiniciar</button><button id="mn">Menu</button></div></div>
+<aside id="lv"><div class="mh"><b>📜 Registro da partida</b><button class="mt" id="m4" title="Minimizar">▾</button></div><div class="mb"><div id="lvl"></div></div></aside></div>
 </section>
 <section id="lb" hidden>
 <div class="st">Sala de espera 2v2</div><div class="mu" id="lc"></div>
@@ -320,7 +329,7 @@ if(sty==='fantasy')return'<span class="p dk d'+p.c+x+'" style="font-size:.7em">'
 if(sty==='mini')return'<span class="p m'+p.c+x+'">'+E_MINI[p.t]+'</span>';
 return'<span class="p '+(sty==='neon'?'n':'w')+p.c+x+'">'+G[p.t]+'</span>'}
 function R(){
-$('#bd').dataset.b=pal;document.body.classList.toggle('home',!S);{const th=$('#th'),tt=S?$('#thg'):$('#thp');if(th.parentNode!==tt)tt.prepend(th)}$('#pf').hidden=!(pfo&&!S);$('#cf').hidden=!(cfo&&!S);$('#hd').hidden=!(hdo&&!S);if(S&&S.w!==null)record();
+$('#bd').dataset.b=pal;document.body.classList.toggle('home',!S);document.body.classList.toggle('ing',!!S&&!S.lobby);{const th=$('#th'),tt=S?$('#thg'):$('#thp');if(th.parentNode!==tt)tt.prepend(th)}$('#pf').hidden=!(pfo&&!S);$('#cf').hidden=!(cfo&&!S);$('#hd').hidden=!(hdo&&!S);if(S&&S.w!==null)record();
 if(!S){$('#g').hidden=1;$('#lb').hidden=1;$('#h').hidden=0;return}
 if(S.lobby){$('#h').hidden=1;$('#g').hidden=1;$('#lb').hidden=0;lob();return}
 $('#lb').hidden=1;$('#h').hidden=1;$('#g').hidden=0;
@@ -329,7 +338,7 @@ for(let k=0;k<W*W;k++){const i=fl?W*W-1-k:k,p=S.b[i],r=(i/W)|0,c=i%W;
 let cl='c '+((r+c)%2?'d':'l');
 if(S.lm&&(i===S.lm[0]||i===S.lm[1]))cl+=' lmv';if(i===kc)cl+=' ck';if(sel===i)cl+=' sel';if(lms.includes(i))cl+=' tg';if(tgs.includes(i))cl+=' pt';if(S.sq.includes(i))cl+=' q';
 h+='<div class="'+cl+'" data-i="'+i+'">'+(p?pcs(p):'')+'</div>'}
-$('#bd').innerHTML=h;sfx();anim();
+$('#bd').innerHTML=h;sfx();anim();renderL();
 {const op=S.dr!=null&&S.w===null,mo=op&&me!==null&&S.dr===me;$('#of').hidden=!op;if(op){$('#oft').textContent=mo?'Você propôs empate. Aguardando resposta...':NAMES[S.dr]+' propõe empate.';$('#ofa').hidden=mo;$('#ofr').hidden=mo}$('#dw').disabled=S.w!==null||S.dr!=null;$('#rsg').disabled=S.w!==null}
 $('#st').textContent=S.w===2?(S.why==='acordo'?'🤝 Empate por acordo':'🤝 Empate (afogamento)'):S.w!==null?'🏆 '+NAMES[S.w]+' venceu'+(S.msg.includes('Xeque')?'':'!'):S.pr!==null?NAMES[S.t]+': escolha a promoção':S.ph==='draft'?NAMES[S.t]+': escolha um poder ('+S.inv[S.t].length+'/3)':S.g2?'Vez de '+(N[S.t+2*slot(S.t)]||'Jogador '+(slot(S.t)+1))+' ('+NAMES[S.t]+')'+(S.g3?' · Exército '+'AB'[slot(S.t)]:'')+(me!==null&&mine?' · você':''):'Vez das '+NAMES[S.t]+(me!==null?(mine?' (você)':' (rival)'):'');
 $('#ms').textContent=S.msg||'';clk();
@@ -478,6 +487,12 @@ rk.slice().sort((a,b)=>(3*b.w+b.d)-(3*a.w+a.d)||b.w-a.w||a.name.localeCompare(b.
 const a=document.createElement('span'),b=document.createElement('span'),c=document.createElement('span');
 a.textContent=md[i]||(i+1)+'º';b.textContent=x.name+(x.me?' (você)':'');c.textContent=x.w+'V '+x.l+'D '+x.d+'E · '+(3*x.w+x.d)+' pts';
 d.appendChild(a);d.appendChild(b);d.appendChild(c);L.appendChild(d)})}
+let lvKey='';
+function renderL(){const L=$('#lvl'),lg=S.lg||[],key=S.id+':'+lg.length+':'+S.w;if(key===lvKey)return;lvKey=key;L.textContent='';
+if(!lg.length&&S.w===null){L.textContent='As jogadas aparecem aqui.';return}
+lg.forEach((t,i)=>{const d=document.createElement('div');d.textContent=(i+1)+'. '+t;if(i===lg.length-1&&S.w===null)d.className='cur';L.appendChild(d)});
+if(S.w!==null){const d=document.createElement('div');d.className='cur';d.textContent=S.w===2?'🤝 Empate':'🏆 '+NAMES[S.w]+' venceu';L.appendChild(d)}
+L.scrollTop=L.scrollHeight}
 function menu(){leave();msg('');R()}
 $('#bl').onclick=()=>{me=null;S=fresh(mode);R()};
 $('#bc').onclick=()=>enter(1);$('#bj').onclick=()=>enter(0,$('#ci').value);
@@ -498,8 +513,8 @@ function fmts(){const l=$('#fm');l.textContent='';
 [['1 contra 1',1],['2v2 revezamento',2],['2v2 exércitos separados',3]].forEach(([n,v])=>{const b=document.createElement('button');b.textContent=n;b.className=v===fmtSel?'on':'';b.onclick=()=>{fmtSel=v;fmts();soc()};l.appendChild(b)});
 $('#fd').textContent=fmtSel===3?'2v2 com exércitos separados: tabuleiro 16x16, cada jogador comanda o seu exército (A, ou B com as peças em um tom levemente diferente) e o rei é compartilhado. Os dois da equipe se revezam; se o da vez não tiver lances, passa ao companheiro. Poderes e relógio são da equipe. Sem roque.':fmtSel===2?'2v2 em revezamento: tabuleiro 16x16 com exércitos dobrados (2 damas, 4 torres, 4 bispos, 4 cavalos, 16 peões) e um único rei por equipe. Os dois da equipe se revezam movendo qualquer peça (as peças da metade direita têm um tom levemente diferente). Poderes e relógio são da equipe. Sem roque.':''}
 let mins={};try{mins=JSON.parse(localStorage.getItem('xm')||'{}')}catch(e){}
-function applyM(){[['1','#c1'],['2','#pl'],['3','#hs']].forEach(([k,id])=>{const m=!!mins[k];$(id).classList.toggle('min',m);$('.in').classList.toggle('m'+k,m);$('#m'+k).title=m?'Abrir':'Minimizar'})}
-['1','2','3'].forEach(k=>{$('#m'+k).onclick=()=>{mins[k]=!mins[k];try{localStorage.setItem('xm',JSON.stringify(mins))}catch(e){}applyM()}});
+function applyM(){[['1','#c1'],['2','#pl'],['3','#hs'],['4','#lv']].forEach(([k,id])=>{const m=!!mins[k];$(id).classList.toggle('min',m);$('.in').classList.toggle('m'+k,m);if(k==='4')$('#gm').classList.toggle('m4',m);$('#m'+k).title=m?'Abrir':'Minimizar'})}
+['1','2','3','4'].forEach(k=>{$('#m'+k).onclick=()=>{mins[k]=!mins[k];try{localStorage.setItem('xm',JSON.stringify(mins))}catch(e){}applyM()}});
 let pAll=0;$('#pa').onclick=()=>{pAll=!pAll;[...$('#plg').children].forEach(d=>d.open=!!pAll);$('#pa').textContent=pAll?'Recolher tudo':'Expandir tudo'};
 hist=lsH();renderP();applyM();modes();tcs();fmts();sels();R();init();renderH();renderK();
 </script></body></html>
